@@ -2,6 +2,10 @@
 
 Dramastic Plastic is a desktop software synthesizer built with Tauri and Rust. It features two oscillators, MIDI input, filter and LFO controls, presets, and an audio-reactive visualizer.
 
+## More information
+
+[Dramastic Plastic | muzoink](https://muzoink.com/apps/dramastic-plastic)
+
 ## Requirements
 
 - Node.js and pnpm
