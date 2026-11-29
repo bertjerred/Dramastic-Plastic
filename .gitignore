@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build output and local credentials
+src-tauri/target/
+.env
+.env.*
+!.env.example
+*.bak
+
+# Project notes not intended for the public repository
+dp-state.md
+LOG.md
+P5.js Synth Visualizer Prompt Generation.md
+Screenshot 2026-04-27 110635.png
+
+# Unused Tauri starter assets
+src/assets/javascript.svg
+src/assets/tauri.svg

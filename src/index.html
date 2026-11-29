@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/src-tauri/icons/icon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dramastic Plastic</title>
+</head>
+
+<body>
+  <div class="app-wrapper">
+    <header>
+      <h1 id="title">
+        <span class="dramastic">DRAMASTIC</span><span class="plastic">PLASTIC</span>
+      </h1>
+      <div class="header-tools">
+        <div class="preset-controls">
+          <div class="select-wrapper">
+            <select id="preset-dropdown">
+              <option value="">Init Preset</option>
+            </select>
+          </div>
+          <button id="save-as-btn" class="utility-btn" title="Save As New Preset">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </button>
+          <button id="delete-preset-btn" class="utility-btn danger" title="Delete Current Preset">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="midi-controls">
+          <div class="select-wrapper">
+            <select id="midi-select">
+              <option value="">No MIDI Devices Found</option>
+            </select>
+          </div>
+          <button id="refresh-btn" title="Refresh MIDI Devices">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+          <button id="about-btn" class="utility-btn">About</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="status" class="status">Waiting for connection...</div>
+
+      <section class="synth-controls">
+        <div id="master-viz"></div>
+
+        <div class="sources-grid duo-layout">
+          <!-- OSC 1 -->
+          <div class="source-col">
+            <div class="group-header">
+              <h3>DRAMASTIC</h3>
+            </div>
+            <div class="osc-field">
+              <div class="level-field">
+                <label>LEVEL</label>
+                <input type="range" id="osc1-level" min="0" max="1" step="0.001" value="0.7">
+              </div>
+              <select id="osc1-wave">
+                <option value="0">SINE</option>
+                <option value="1">SAWTOOTH</option>
+                <option value="2">SQUARE</option>
+                <option value="3">TRIANGLE</option>
+              </select>
+            </div>
+            <div class="adsr-container" id="osc1-adsr-graph"></div>
+            <div class="filter-controls">
+              <div class="slider-field mini">
+                <label>LPF CUTOFF</label>
+                <input type="range" id="osc1-lpf" min="0" max="1" step="0.001" value="1">
+              </div>
+              <div class="slider-field mini">
+                <label>RESONANCE</label>
+                <input type="range" id="osc1-res" min="0" max="1" step="0.01" value="0.1">
+              </div>
+              <div class="lfo-row">
+                <div class="lfo-controls">
+                  <div class="sub-field">
+                    <label>LFO RATE</label>
+                    <input type="range" id="osc1-lfo-rate" min="0" max="1" step="0.001" value="0.4">
+                  </div>
+                  <div class="sub-field">
+                    <label>DEPTH</label>
+                    <input type="range" id="osc1-lfo-depth" min="0" max="1" step="0.01" value="0">
+                  </div>
+                </div>
+                <select id="osc1-lfo-shape" class="mini-select">
+                  <option value="0">SINE</option>
+                  <option value="1">SAW</option>
+                  <option value="2">SQUARE</option>
+                  <option value="3">TRI</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- OSC 2 -->
+          <div class="source-col">
+            <div class="group-header">
+              <h3>PLASTIC</h3>
+            </div>
+            <div class="osc-field">
+              <div class="level-field">
+                <label>LEVEL</label>
+                <input type="range" id="osc2-level" min="0" max="1" step="0.001" value="0.7">
+              </div>
+              <select id="osc2-wave">
+                <option value="0">SINE</option>
+                <option value="1">SAWTOOTH</option>
+                <option value="2" selected>SQUARE</option>
+                <option value="3">TRIANGLE</option>
+              </select>
+            </div>
+            <div class="adsr-container" id="osc2-adsr-graph"></div>
+            <div class="filter-controls">
+              <div class="slider-field mini">
+                <label>LPF CUTOFF</label>
+                <input type="range" id="osc2-lpf" min="0" max="1" step="0.001" value="1">
+              </div>
+              <div class="slider-field mini">
+                <label>RESONANCE</label>
+                <input type="range" id="osc2-res" min="0" max="1" step="0.01" value="0.1">
+              </div>
+              <div class="lfo-row">
+                <div class="lfo-controls">
+                  <div class="sub-field">
+                    <label>LFO RATE</label>
+                    <input type="range" id="osc2-lfo-rate" min="0" max="1" step="0.001" value="0.4">
+                  </div>
+                  <div class="sub-field">
+                    <label>DEPTH</label>
+                    <input type="range" id="osc2-lfo-depth" min="0" max="1" step="0.01" value="0">
+                  </div>
+                </div>
+                <select id="osc2-lfo-shape" class="mini-select">
+                  <option value="0">SINE</option>
+                  <option value="1">SAW</option>
+                  <option value="2">SQUARE</option>
+                  <option value="3">TRI</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Save Preset Modal -->
+  <div id="preset-modal" class="overlay hidden">
+    <div class="flyout">
+      <h2>SAVE PRESET</h2>
+      <input type="text" id="preset-name-input" placeholder="Preset Name" autocomplete="off" />
+      <div class="modal-actions">
+        <button id="confirm-save-btn">SAVE</button>
+        <button id="cancel-save-btn">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Flyout -->
+  <div id="about-overlay" class="overlay hidden">
+    <div class="flyout">
+      <h2>DRAMASTIC PLASTIC</h2>
+      <p>Created by Bert Jerred</p>
+      <a href="https://muzoink.com/apps/dramastic-plastic" target="_blank">muzoink.com/apps/dramastic-plastic</a>
+      <button id="close-about">COOL</button>
+      <button id="factory-reset-btn" class="mini-danger-trigger" title="Factory Reset">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="bg-canvas-container"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>
